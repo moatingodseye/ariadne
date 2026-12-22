@@ -42,7 +42,7 @@ name — are fixed in the release that follows.
 **Where is it, and what is it?**
 
 ```
-$ ariadne_cli searchgraph --project ariadne --query whereUsed
+$ ariadne-cli searchgraph --project ariadne --query whereUsed
 19 symbols:
   package/engine/lib/src/query.dart::whereUsed  [7]  package/engine/lib/src/query.dart:398
   tool/lib/clientop.dart::WhereUsedOp           [4]  tool/lib/clientop.dart:367
@@ -52,7 +52,7 @@ $ ariadne_cli searchgraph --project ariadne --query whereUsed
 **Who calls it?**
 
 ```
-$ ariadne_cli callers --project ariadne --qn "package/engine/lib/src/analysis.dart::reachableWith"
+$ ariadne-cli callers --project ariadne --qn "package/engine/lib/src/analysis.dart::reachableWith"
 2 Callers of package/engine/lib/src/analysis.dart::reachableWith:
   package/engine/lib/src/analysis.dart::reachableIds              package/engine/lib/src/analysis.dart:114
   package/engine/lib/src/appdeadcode.dart::applicationFootprint   package/engine/lib/src/appdeadcode.dart:104
@@ -61,7 +61,7 @@ $ ariadne_cli callers --project ariadne --qn "package/engine/lib/src/analysis.da
 **What uses it at all** — calls, reads, and the code that constructs it:
 
 ```
-$ ariadne_cli whereused --project ariadne --qn "package/engine/lib/src/memstore.dart::MemCodeGraphStore"
+$ ariadne-cli whereused --project ariadne --qn "package/engine/lib/src/memstore.dart::MemCodeGraphStore"
 129 Uses of package/engine/lib/src/memstore.dart::MemCodeGraphStore:
   package/engine/test/analysis_test.dart::storeWith   package/engine/test/analysis_test.dart:260
   ...
@@ -75,7 +75,7 @@ about.
 **From Claude**, the same questions are MCP tools:
 
 ```
-claude mcp add ariadne -- D:\tool\ariadne_mcp.exe --url=http://<server>:8193
+claude mcp add ariadne -- D:\tool\ariadne-mcp.exe --url=http://<server>:8193
 ```
 
 ---
@@ -121,8 +121,8 @@ live in another that shares the unit, and the finding says which question it ans
 4. Index a repository and ask it something:
 
    ```bash
-   ariadne_cli index C:/path/to/repo --project=myproject
-   ariadne_cli searchgraph --project myproject --query Customer
+   ariadne-cli index C:/path/to/repo --project=myproject
+   ariadne-cli searchgraph --project myproject --query Customer
    ```
 
 [**DEPLOYMENT.md**](DEPLOYMENT.md) is the full guide: requirements, settings, the secret you must
